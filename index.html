@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para ti, zoecita 🌹</title>
+    <title>Para ti ❤️</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
     
     <script>
@@ -34,9 +33,10 @@
             .contenedor-flor {
                 transform-origin: center center;
                 transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+                cursor: pointer;
             }
             .flor-grande {
-                transform: scale(8);
+                transform: scale(15);
                 opacity: 0;
                 pointer-events: none;
             }
@@ -56,13 +56,13 @@
     <!-- Mensaje inicial -->
     <div id="mensajeInicio" class="absolute top-10 text-center w-full transition-opacity duration-700 z-10">
         <p class="text-rosa-oscuro font-quicksand text-lg md:text-xl font-medium">
-            Presiona la flor rosa 🌹
+            Presiona la flor 🥀
         </p>
     </div>
 
     <!-- Flor Rosa para presionar -->
-    <div id="florContainer" class="contenedor-flor cursor-pointer relative z-20" onclick="abrirCarta()">
-        <i id="florIcono" class="fa fa-2x fa-heart text-rosa-fuerte hover:text-rosa-oscuro transition-colors duration-300"></i>
+    <div id="florContainer" class="contenedor-flor relative z-20" onclick="abrirCarta()">
+        <span class="text-[80px] text-rosa-fuerte hover:text-rosa-oscuro transition-colors duration-300 select-none">🥀</span>
     </div>
 
     <!-- La Carta (Oculta al principio) -->
@@ -92,7 +92,7 @@
 
         <div class="text-right font-dancing text-2xl md:text-3xl text-rosa-oscuro font-bold">
             Con todo mi amor,<br>
-            David 🌹
+            David 🥀
         </div>
     </div>
 
