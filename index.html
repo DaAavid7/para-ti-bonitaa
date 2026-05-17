@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, zoecita 🌹</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosa: {
+                            claro: '#FFE4E9',
+                            medio: '#FF85A2',
+                            fuerte: '#E84A70',
+                            oscuro: '#B8254A'
+                        }
+                    },
+                    fontFamily: {
+                        'dancing': ['"Dancing Script"', 'cursive'],
+                        'quicksand': ['Quicksand', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .contenedor-flor {
+                transform-origin: center center;
+                transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .flor-grande {
+                transform: scale(8);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .mostrar-carta {
+                opacity: 1 !important;
+                transform: translateY(0) scale(1) !important;
+                transition: all 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .texto-bonito {
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rosa-claro to-pink-100 min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Mensaje inicial -->
+    <div id="mensajeInicio" class="absolute top-10 text-center w-full transition-opacity duration-700 z-10">
+        <p class="text-rosa-oscuro font-quicksand text-lg md:text-xl font-medium">
+            Presiona la flor rosa 🌹
+        </p>
+    </div>
+
+    <!-- Flor Rosa para presionar -->
+    <div id="florContainer" class="contenedor-flor cursor-pointer relative z-20" onclick="abrirCarta()">
+        <i id="florIcono" class="fa fa-2x fa-heart text-rosa-fuerte hover:text-rosa-oscuro transition-colors duration-300"></i>
+    </div>
+
+    <!-- La Carta (Oculta al principio) -->
+    <div id="carta" class="w-[90%] max-w-2xl bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-10 absolute opacity-0 translate-y-10 scale-90 z-30">
+        
+        <div class="text-center mb-6">
+            <h1 class="font-dancing text-[clamp(2rem,5vw,3.5rem)] text-rosa-oscuro font-bold mb-2">
+                Para mi persona favorita ❤️
+            </h1>
+            <div class="h-1 w-24 bg-gradient-to-r from-rosa-medio to-rosa-fuerte rounded-full mx-auto"></div>
+        </div>
+
+        <div class="texto-bonito font-quicksand text-gray-700 text-lg md:text-xl">
+            <p class="mb-4">
+                Mi niña, hoy quise regalarte esto porque a veces las palabras habladas se las lleva el viento, pero esto se queda aquí, para que lo leas cuantas veces quieras.
+            </p>
+            <p class="mb-4">
+                Quiero que sepas que te quiero con toda mi alma, más de lo que imaginas. Eres lo más bonito que me ha pasado, y cada día a tu lado es un regalo que agradezco infinitamente. Admiro todo de ti: tu forma de ser, tu alegría, tu bondad y esa luz que tienes que ilumina todo a tu alrededor.
+            </p>
+            <p class="mb-4 font-semibold text-rosa-oscuro text-center text-xl md:text-2xl italic">
+                Y nunca, pero nunca olvides esto: ¡estás preciosa! ❤️✨
+            </p>
+            <p class="mb-6">
+                No solo por lo hermosa que te ves por fuera, que eres simplemente espectacular, sino por todo lo maravilloso que llevas por dentro. Eres la persona más hermosa del mundo para mí, hoy y siempre. Gracias por ser tú, por estar aquí y por hacerme tan feliz.
+            </p>
+        </div>
+
+        <div class="text-right font-dancing text-2xl md:text-3xl text-rosa-oscuro font-bold">
+            Con todo mi amor,<br>
+            David 🌹
+        </div>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            // Agrandar flor y desaparecerla
+            document.getElementById('florContainer').classList.add('flor-grande');
+            
+            // Ocultar texto de inicio
+            document.getElementById('mensajeInicio').style.opacity = '0';
+            
+            // Mostrar la carta con animación
+            setTimeout(() => {
+                document.getElementById('carta').classList.add('mostrar-carta');
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
